@@ -507,6 +507,12 @@ _product_single_value_vars += PRODUCT_SOONG_DEFINED_SYSTEM_IMAGE
 # should be included in the system_linker_config.
 _product_list_vars += PRODUCT_EXTRA_STUB_LIBRARIES
 
+# Library names (without the .so suffix) to leave out of SOONG_STUB_VENDOR_LIBRARIES when the vendor
+# linker configuration is generated. A vendor blob can share its name with a platform stub library
+# (then it shadows the stub), and if the system image provides that library too, listing it as
+# provided by /vendor makes linkerconfig abort with "duplicate: ... is provided by ... and ...".
+_product_list_vars += PRODUCT_VENDOR_LINKER_CONFIG_EXCLUDED_STUB_LIBS
+
 # If set to true, all Android.mk files will be ignored.
 _product_single_value_vars += PRODUCT_IGNORE_ALL_ANDROIDMK
 # When PRODUCT_IGNORE_ALL_ANDROIDMK is set to true, this variable will be used to allow some Android.mk files.
